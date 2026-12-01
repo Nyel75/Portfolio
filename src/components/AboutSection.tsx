@@ -33,15 +33,15 @@ export const AboutSection: React.FC = () => {
         index="01"
         hanzi="伝"
         title="About"
-        subtitle="The discipline of a craftsperson, mapping real human problems into enduring software."
+        subtitle="Bridging development speed and software quality — from front-end craft to E2E automation and load resilience."
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        {/* Left Editorial Scroll Story */}
+        {/* Left Editorial Scroll Story + 4 Key Impact Pillars */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7 }}
           className="lg:col-span-7 space-y-6"
         >
@@ -51,15 +51,37 @@ export const AboutSection: React.FC = () => {
             <div className="flex items-center gap-3 mb-5">
               <span className="h-5 w-1 bg-[#C8322B]" />
               <span className="font-mono-code text-xs uppercase tracking-[0.18em] text-[#D4AF37]">
-                Origin &amp; Philosophy
+                QA Engineer · Test Automation &amp; Performance Specialist
               </span>
             </div>
 
-            <p className="font-editorial text-2xl sm:text-[1.72rem] leading-relaxed text-[#F5EDE0]">
+            <p className="font-editorial text-xl sm:text-[1.52rem] leading-relaxed text-[#F5EDE0]">
               {PROFILE.aboutLead}
             </p>
 
-            <div className="mt-8 pt-6 border-t border-[#D4AF37]/15 flex flex-wrap items-center justify-between gap-4">
+            {/* 4 Key Areas of Impact from LinkedIn */}
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              {PROFILE.impactAreas.map((area) => (
+                <div
+                  key={area.title}
+                  className="p-4 rounded-[3px] bg-[#100D12]/90 border border-[#D4AF37]/18 hover:border-[#D4AF37]/40 transition-colors"
+                >
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <h3 className="font-display text-xs sm:text-[13px] font-bold tracking-wide text-[#E9CF7C] uppercase">
+                      {area.title}
+                    </h3>
+                    <span className="font-hanzi text-xs text-[#C8322B]">
+                      {area.hanzi}
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#B8AA97] leading-relaxed">
+                    {area.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-7 pt-5 border-t border-[#D4AF37]/15 flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <HankoSeal char="道" size="sm" />
                 <div>
@@ -67,7 +89,7 @@ export const AboutSection: React.FC = () => {
                     Craft Over Noise
                   </p>
                   <p className="text-xs text-[#B8AA97]">
-                    Thoughtful UI architecture built for real people in real moments.
+                    Tested for security, responsiveness, and production scale.
                   </p>
                 </div>
               </div>
@@ -109,7 +131,7 @@ export const AboutSection: React.FC = () => {
                   <span className="block font-mono-code text-[11px] uppercase tracking-[0.14em] text-[#699B87]">
                     {row.label}
                   </span>
-                  <span className="block text-[0.96rem] text-[#F5EDE0] mt-0.5 leading-snug">
+                  <span className="block text-[0.95rem] text-[#F5EDE0] mt-0.5 leading-snug">
                     {row.value}
                   </span>
                 </div>

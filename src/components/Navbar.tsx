@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, Sparkles, X } from "lucide-react";
+import { FileText, Menu, Sparkles, X } from "lucide-react";
 import { NAV_CHAPTERS, PROFILE } from "../data/portfolioData";
 import { HankoSeal } from "./OrientalMotifs";
 
@@ -8,12 +8,14 @@ interface NavbarProps {
   activeSection: string;
   particlesEnabled: boolean;
   onToggleParticles: () => void;
+  onOpenResume: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   activeSection,
   particlesEnabled,
   onToggleParticles,
+  onOpenResume,
 }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -50,12 +52,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           : "bg-gradient-to-b from-[#0B0A0C]/85 via-[#0B0A0C]/45 to-transparent border-b border-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 h-[74px] flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 h-[74px] flex items-center justify-between gap-3">
         {/* Brand Monogram + Red Hanko Seal */}
         <a
           href="#top"
           onClick={(e) => handleLinkClick(e, "top")}
-          className="flex items-center gap-3 group"
+          className="flex items-center gap-3 group shrink-0"
         >
           <HankoSeal
             char={PROFILE.sealChar}
@@ -68,13 +70,16 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="text-[#C8322B]">.</span>
             </span>
             <span className="hidden sm:block font-mono-code text-[10px] tracking-[0.2em] text-[#D4AF37]/80 uppercase mt-0.5">
-              Renniel Lomibao
+              QA &amp; Web Dev
             </span>
           </div>
         </a>
 
         {/* Desktop Chapter Links */}
-        <nav className="hidden lg:flex items-center gap-7" aria-label="Primary">
+        <nav
+          className="hidden lg:flex items-center gap-4 xl:gap-6"
+          aria-label="Primary"
+        >
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -82,7 +87,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={(e) => handleLinkClick(e, item.id)}
-                className={`relative py-2 flex items-center gap-1.5 font-mono-code text-xs uppercase tracking-[0.12em] transition-colors ${
+                className={`relative py-2 flex items-center gap-1.5 font-mono-code text-[11px] xl:text-xs uppercase tracking-[0.1em] transition-colors whitespace-nowrap ${
                   isActive
                     ? "text-[#F5EDE0]"
                     : "text-[#B8AA97] hover:text-[#F5EDE0]"
@@ -105,7 +110,17 @@ export const Navbar: React.FC<NavbarProps> = ({
         </nav>
 
         {/* Right Controls */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={onOpenResume}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[3px] font-mono-code text-[11px] uppercase tracking-wider border border-[#C8322B]/55 bg-[#C8322B]/15 text-[#F5EDE0] hover:bg-[#C8322B] transition-all cursor-pointer"
+            title="View & Save Updated Resume / CV"
+          >
+            <FileText className="w-3.5 h-3.5 text-[#E9CF7C]" />
+            <span>Resume</span>
+          </button>
+
           <button
             type="button"
             onClick={onToggleParticles}
@@ -129,7 +144,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileOpen ? (
+              <X className="w-5 h-5" />
+            ) : (
+              <Menu className="w-5 h-5" />
+            )}
           </button>
         </div>
       </div>

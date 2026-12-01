@@ -182,3 +182,33 @@
     animation: none !important;
   }
 }
+
+/* Clean ATS-ready print styles for the Resume / CV modal */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #11100f !important;
+  }
+  body > #root > div > :not(.resume-print-overlay) {
+    display: none !important;
+  }
+  .resume-print-overlay {
+    position: static !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+  .resume-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

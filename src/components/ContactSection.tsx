@@ -1,10 +1,16 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Check, Copy, Send } from "lucide-react";
+import { ArrowUpRight, Check, Copy, FileText, Send } from "lucide-react";
 import { CONTACTS } from "../data/portfolioData";
 import { HankoSeal, ScrollCorners, SectionHeading } from "./OrientalMotifs";
 
-export const ContactSection: React.FC = () => {
+interface ContactSectionProps {
+  onOpenResume: () => void;
+}
+
+export const ContactSection: React.FC<ContactSectionProps> = ({
+  onOpenResume,
+}) => {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [senderName, setSenderName] = useState("");
   const [messageText, setMessageText] = useState("");
@@ -16,7 +22,6 @@ export const ContactSection: React.FC = () => {
       setCopiedEmail(true);
       window.setTimeout(() => setCopiedEmail(false), 2200);
     } catch {
-      // Fallback if clipboard API is unavailable
       window.location.href = `mailto:${email}`;
     }
   };
@@ -41,10 +46,10 @@ export const ContactSection: React.FC = () => {
       className="relative py-24 sm:py-32 px-5 sm:px-8 max-w-7xl mx-auto"
     >
       <SectionHeading
-        index="06"
+        index="07"
         hanzi="縁"
         title="Contact"
-        subtitle="Let us build something memorable, useful, and thoughtfully engineered."
+        subtitle="Open to QA Automation, Performance Engineering, and Web Development collaborations."
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -58,10 +63,22 @@ export const ContactSection: React.FC = () => {
         >
           <ScrollCorners />
 
-          <p className="font-editorial text-2xl sm:text-3xl text-[#F5EDE0] leading-snug mb-8">
-            Looking for a Front End developer who cares about real problems and
-            clean execution? I&apos;d like to hear from you.
+          <p className="font-editorial text-2xl sm:text-3xl text-[#F5EDE0] leading-snug mb-6">
+            Looking for a QA Engineer or Web Developer who bridges automation
+            precision, security testing, and clean front-end craft? I&apos;d
+            like to hear from you.
           </p>
+
+          <div className="mb-6">
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[3px] border border-[#D4AF37]/45 bg-[#19151A] font-mono-code text-xs uppercase tracking-[0.14em] text-[#E9CF7C] hover:border-[#D4AF37] hover:bg-[#D4AF37]/10 transition-all cursor-pointer"
+            >
+              <FileText className="w-4 h-4 text-[#E4473E]" />
+              <span>View / Save Updated Resume (PDF)</span>
+            </button>
+          </div>
 
           <div className="divide-y divide-[#D4AF37]/15">
             {CONTACTS.map((channel) => (

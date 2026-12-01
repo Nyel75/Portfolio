@@ -1,6 +1,13 @@
 import React, { useRef, useState } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
-import { ArrowDown, Compass, Expand, Mail, ScrollText } from "lucide-react";
+import {
+  ArrowDown,
+  Briefcase,
+  Compass,
+  Expand,
+  FileText,
+  Mail,
+} from "lucide-react";
 import { LightboxImage, PROFILE } from "../data/portfolioData";
 import {
   BambooForeground,
@@ -12,10 +19,12 @@ import {
 
 interface HeroParallaxProps {
   onOpenLightbox: (images: LightboxImage[], index: number) => void;
+  onOpenResume: () => void;
 }
 
 export const HeroParallax: React.FC<HeroParallaxProps> = ({
   onOpenLightbox,
+  onOpenResume,
 }) => {
   const heroRef = useRef<HTMLElement | null>(null);
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
@@ -129,8 +138,8 @@ export const HeroParallax: React.FC<HeroParallaxProps> = ({
             className="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-[3px] border border-[#D4AF37]/30 bg-[#151116]/80 backdrop-blur-md"
           >
             <span className="w-2 h-2 rounded-full bg-[#E4473E] animate-pulse" />
-            <span className="font-mono-code text-[11px] tracking-[0.2em] uppercase text-[#E9CF7C]">
-              {PROFILE.rolePrimary} · {PROFILE.roleSecondary}
+            <span className="font-mono-code text-[11px] tracking-[0.16em] uppercase text-[#E9CF7C]">
+              {PROFILE.rolePrimary} · {PROFILE.currentCompany}
             </span>
           </motion.div>
 
@@ -148,12 +157,14 @@ export const HeroParallax: React.FC<HeroParallaxProps> = ({
             </h1>
 
             {/* Subtle East-Asian brush tagline */}
-            <div className="mt-4 flex items-center gap-3 text-xs font-mono-code tracking-[0.18em] text-[#B8AA97]">
+            <div className="mt-4 flex flex-wrap items-center gap-3 text-xs font-mono-code tracking-[0.16em] text-[#B8AA97]">
               <span className="font-hanzi text-sm text-[#C8322B]">
-                武士道 · 墨韻
+                武士道 · 品質守護
               </span>
               <span className="h-[1px] w-10 bg-[#D4AF37]/45" />
-              <span className="uppercase">Crafted With Precision &amp; Purpose</span>
+              <span className="uppercase">
+                Playwright · k6 · Burp Suite · React
+              </span>
             </div>
           </motion.div>
 
@@ -171,22 +182,31 @@ export const HeroParallax: React.FC<HeroParallaxProps> = ({
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.3 }}
-            className="flex flex-wrap items-center gap-4 pt-2"
+            className="flex flex-wrap items-center gap-3.5 pt-2"
           >
             <a
-              href="#thesis"
-              className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-[3px] bg-gradient-to-r from-[#C8322B] to-[#A6211B] text-[#F5EDE0] font-mono-code text-xs uppercase tracking-[0.16em] border border-[#E4473E]/60 shadow-[0_10px_30px_rgba(200,50,43,0.4)] hover:shadow-[0_14px_38px_rgba(200,50,43,0.6)] hover:-translate-y-0.5 transition-all"
+              href="#experience"
+              className="group inline-flex items-center gap-2.5 px-5 py-3.5 rounded-[3px] bg-gradient-to-r from-[#C8322B] to-[#A6211B] text-[#F5EDE0] font-mono-code text-xs uppercase tracking-[0.14em] border border-[#E4473E]/60 shadow-[0_10px_30px_rgba(200,50,43,0.4)] hover:shadow-[0_14px_38px_rgba(200,50,43,0.6)] hover:-translate-y-0.5 transition-all"
             >
-              <ScrollText className="w-4 h-4" />
-              <span>View My Thesis</span>
+              <Briefcase className="w-4 h-4" />
+              <span>Experience</span>
             </a>
+
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-[3px] bg-[#151116]/85 backdrop-blur-md text-[#E9CF7C] font-mono-code text-xs uppercase tracking-[0.14em] border border-[#D4AF37]/50 hover:border-[#D4AF37] hover:bg-[#D4AF37]/10 hover:-translate-y-0.5 transition-all cursor-pointer"
+            >
+              <FileText className="w-4 h-4 text-[#E4473E]" />
+              <span>View / Save CV</span>
+            </button>
 
             <a
               href="#contact"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-[3px] bg-[#151116]/80 backdrop-blur-md text-[#F5EDE0] font-mono-code text-xs uppercase tracking-[0.16em] border border-[#D4AF37]/40 hover:border-[#D4AF37] hover:text-[#E9CF7C] hover:-translate-y-0.5 transition-all"
+              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-[3px] bg-[#151116]/75 backdrop-blur-md text-[#F5EDE0] font-mono-code text-xs uppercase tracking-[0.14em] border border-[#D4AF37]/30 hover:border-[#D4AF37] hover:text-[#E9CF7C] hover:-translate-y-0.5 transition-all"
             >
               <Mail className="w-4 h-4 text-[#D4AF37]" />
-              <span>Contact Me</span>
+              <span>Contact</span>
             </a>
           </motion.div>
 
@@ -195,10 +215,18 @@ export const HeroParallax: React.FC<HeroParallaxProps> = ({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.85, delay: 0.42 }}
-            className="pt-6 grid grid-cols-3 gap-4 max-w-lg border-t border-[#D4AF37]/20"
+            className="pt-6 grid grid-cols-3 gap-4 max-w-xl border-t border-[#D4AF37]/20"
           >
             <div>
-              <p className="font-display text-xl sm:text-2xl font-bold text-[#E9CF7C]">
+              <p className="font-display text-lg sm:text-2xl font-bold text-[#E9CF7C]">
+                S.P. Madrid
+              </p>
+              <p className="font-mono-code text-[10px] sm:text-[11px] uppercase tracking-wider text-[#B8AA97]">
+                QA Engineer (2026–Present)
+              </p>
+            </div>
+            <div>
+              <p className="font-display text-lg sm:text-2xl font-bold text-[#E9CF7C]">
                 Top 15
               </p>
               <p className="font-mono-code text-[10px] sm:text-[11px] uppercase tracking-wider text-[#B8AA97]">
@@ -206,19 +234,11 @@ export const HeroParallax: React.FC<HeroParallaxProps> = ({
               </p>
             </div>
             <div>
-              <p className="font-display text-xl sm:text-2xl font-bold text-[#E9CF7C]">
-                Top 10
+              <p className="font-display text-lg sm:text-2xl font-bold text-[#E9CF7C]">
+                91.61
               </p>
               <p className="font-mono-code text-[10px] sm:text-[11px] uppercase tracking-wider text-[#B8AA97]">
-                PBW iThink (50 Teams)
-              </p>
-            </div>
-            <div>
-              <p className="font-display text-xl sm:text-2xl font-bold text-[#E9CF7C]">
-                6+
-              </p>
-              <p className="font-mono-code text-[10px] sm:text-[11px] uppercase tracking-wider text-[#B8AA97]">
-                Certifications &amp; Awards
+                BSCS Grade (VMUF)
               </p>
             </div>
           </motion.div>
@@ -243,7 +263,7 @@ export const HeroParallax: React.FC<HeroParallaxProps> = ({
               className="hidden sm:flex flex-col items-center gap-2 absolute -left-11 top-6 py-3 px-2 rounded-[2px] border border-[#D4AF37]/25 bg-[#121014]/85 text-[#D4AF37]/80 font-hanzi text-sm tracking-widest select-none"
               style={{ writingMode: "vertical-rl" }}
             >
-              墨絵の匠・開発者
+              品質の守護者・開発者
             </div>
 
             <motion.div
@@ -277,7 +297,7 @@ export const HeroParallax: React.FC<HeroParallaxProps> = ({
                 </span>
 
                 <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                  <span className="font-mono-code text-[10px] tracking-[0.16em] text-[#E9CF7C] uppercase flex items-center gap-1.5">
+                  <span className="font-mono-code text-[10px] tracking-[0.14em] text-[#E9CF7C] uppercase flex items-center gap-1.5">
                     <Compass className="w-3 h-3 text-[#C8322B]" />
                     {PROFILE.portrait.tag}
                   </span>

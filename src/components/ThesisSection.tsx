@@ -31,7 +31,7 @@ export const ThesisSection: React.FC<ThesisSectionProps> = ({
       className="relative py-24 sm:py-32 px-5 sm:px-8 max-w-7xl mx-auto"
     >
       <SectionHeading
-        index="03"
+        index="04"
         hanzi="図"
         title="Thesis Project"
         subtitle="Mapping real cemetery grounds into an interactive digital legend for visiting families."

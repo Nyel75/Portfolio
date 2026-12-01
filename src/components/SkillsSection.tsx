@@ -1,8 +1,48 @@
 import React, { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Layers } from "lucide-react";
-import { SKILL_CATEGORIES } from "../data/portfolioData";
+import {
+  Cloud,
+  Code2,
+  Database,
+  Gauge,
+  GitBranch,
+  Layers,
+  ShieldAlert,
+  ShieldCheck,
+  Terminal,
+  TestTube2,
+} from "lucide-react";
+import { SKILL_CATEGORIES, SkillItem } from "../data/portfolioData";
 import { ScrollCorners, SectionHeading } from "./OrientalMotifs";
+
+const renderSkillIcon = (item: SkillItem) => {
+  if (item.iconClass) {
+    return <i className={`${item.iconClass} text-lg`} />;
+  }
+
+  switch (item.iconKey) {
+    case "playwright":
+      return <TestTube2 className="w-4 h-4 text-[#699B87]" />;
+    case "k6":
+      return <Gauge className="w-4 h-4 text-[#E9CF7C]" />;
+    case "burp":
+      return <ShieldAlert className="w-4 h-4 text-[#E4473E]" />;
+    case "devtools":
+      return <Terminal className="w-4 h-4 text-[#7DD3FC]" />;
+    case "github":
+      return <GitBranch className="w-4 h-4 text-[#F5EDE0]" />;
+    case "security":
+      return <ShieldCheck className="w-4 h-4 text-[#699B87]" />;
+    case "cloud":
+      return <Cloud className="w-4 h-4 text-[#7DD3FC]" />;
+    case "database":
+      return <Database className="w-4 h-4 text-[#E9CF7C]" />;
+    case "code":
+      return <Code2 className="w-4 h-4 text-[#E9CF7C]" />;
+    default:
+      return <Layers className="w-3.5 h-3.5 text-[#699B87]" />;
+  }
+};
 
 export const SkillsSection: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
@@ -36,10 +76,10 @@ export const SkillsSection: React.FC = () => {
       </motion.div>
 
       <SectionHeading
-        index="02"
+        index="03"
         hanzi="技"
         title="Skills & Arsenal"
-        subtitle="Tools tempered across front-end interfaces, backend systems, and cloud infrastructure."
+        subtitle="Tools tempered across E2E automation, load testing, security diagnostics, and full-stack web engineering."
       />
 
       {/* Interactive Discipline Filter Tabs */}
@@ -124,11 +164,7 @@ export const SkillsSection: React.FC = () => {
                     className="p-2.5 rounded-[3px] bg-[#0F0C10]/85 border border-[#D4AF37]/12 hover:border-[#D4AF37]/35 transition-colors flex items-start gap-3"
                   >
                     <div className="w-7 h-7 rounded-[2px] bg-[#1A151B] border border-white/5 flex items-center justify-center shrink-0 mt-0.5">
-                      {item.iconClass ? (
-                        <i className={`${item.iconClass} text-lg`} />
-                      ) : (
-                        <Layers className="w-3.5 h-3.5 text-[#699B87]" />
-                      )}
+                      {renderSkillIcon(item)}
                     </div>
                     <div className="min-w-0">
                       <span className="block font-mono-code text-sm font-medium text-[#F5EDE0]">

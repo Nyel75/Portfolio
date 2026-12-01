@@ -6,6 +6,7 @@ import { ParallaxScrollProgress } from "./components/ParallaxScrollProgress";
 import { Navbar } from "./components/Navbar";
 import { HeroParallax } from "./components/HeroParallax";
 import { AboutSection } from "./components/AboutSection";
+import { ExperienceSection } from "./components/ExperienceSection";
 import { SkillsSection } from "./components/SkillsSection";
 import { ParallaxBanner } from "./components/ParallaxBanner";
 import { ThesisSection } from "./components/ThesisSection";
@@ -13,11 +14,13 @@ import { AchievementsSection } from "./components/AchievementsSection";
 import { CertificationsSection } from "./components/CertificationsSection";
 import { ContactSection } from "./components/ContactSection";
 import { Lightbox } from "./components/Lightbox";
+import { ResumeModal } from "./components/ResumeModal";
 import { HankoSeal, PagodaCliffSilhouette } from "./components/OrientalMotifs";
 
 export const App: React.FC = () => {
   const [activeSection, setActiveSection] = useState<string>("top");
   const [particlesEnabled, setParticlesEnabled] = useState<boolean>(true);
+  const [resumeOpen, setResumeOpen] = useState<boolean>(false);
   const [lightboxState, setLightboxState] = useState<{
     images: LightboxImage[];
     index: number | null;
@@ -81,13 +84,19 @@ export const App: React.FC = () => {
           activeSection={activeSection}
           particlesEnabled={particlesEnabled}
           onToggleParticles={() => setParticlesEnabled((p) => !p)}
+          onOpenResume={() => setResumeOpen(true)}
         />
 
         {/* Main Scroll Narrative */}
         <main className="relative z-10">
-          <HeroParallax onOpenLightbox={openLightbox} />
+          <HeroParallax
+            onOpenLightbox={openLightbox}
+            onOpenResume={() => setResumeOpen(true)}
+          />
 
           <AboutSection />
+
+          <ExperienceSection />
 
           <SkillsSection />
 
@@ -116,7 +125,7 @@ export const App: React.FC = () => {
 
           <CertificationsSection onOpenLightbox={openLightbox} />
 
-          <ContactSection />
+          <ContactSection onOpenResume={() => setResumeOpen(true)} />
 
           {/* Closing Ancient Pagoda & Samurai Torii Horizon Silhouette */}
           <div
@@ -149,6 +158,12 @@ export const App: React.FC = () => {
           currentIndex={lightboxState.index}
           onClose={closeLightbox}
           onNavigate={navigateLightbox}
+        />
+
+        {/* LinkedIn-Synced Printable Resume / CV Modal */}
+        <ResumeModal
+          isOpen={resumeOpen}
+          onClose={() => setResumeOpen(false)}
         />
       </div>
     </MotionConfig>

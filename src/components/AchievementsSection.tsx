@@ -27,7 +27,7 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
       className="relative py-24 sm:py-32 px-5 sm:px-8 max-w-7xl mx-auto"
     >
       <SectionHeading
-        index="04"
+        index="05"
         hanzi="武"
         title="Achievements & Contests"
         subtitle="Battles waged in hackathons, blockchain arenas, and inter-university coding tournaments."
